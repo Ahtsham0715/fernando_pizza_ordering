@@ -2,6 +2,11 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from tkinter import * 
 
+import helpers.date_helper
+import helpers.file_helper
+import helpers.string_helper
+import helpers.validation_helper
+
 # this is a function to check the status of the checkbox (1 means checked, and 0 means unchecked)
 def getCheckboxValue():
 	checkedOrNot = CheeseVariable.get()
@@ -58,8 +63,16 @@ def getCheckboxValue():
 
 # this is the function called when the button is clicked
 def orderfunc():
-    messagebox.showinfo('Success','ordered Successfully!')
-	# print('clicked')
+	if (messagebox.askyesno('Success','ordered Successfully!\nDo you want to order again?')):
+		CheeseVariable.set(0)
+		gpVariable.set(0)
+		OnionVariable.set(0)
+		PepperoniVariable.set(0)
+		SausagesVariable.set(0)
+		SmallVariable.set(0)
+		MushroomsVariable.set(0)
+		LargeVariable.set(0)
+		MediumVariable.set(0)
 
 
 
